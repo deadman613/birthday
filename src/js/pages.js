@@ -1,22 +1,22 @@
 export const soon = {
-  title: "Come Back Later...",
+  title: "The celebration is almost here!",
   body: `<br />
-    <h1>Hi, you come to early</h1>
+    <h1>You're a little early!</h1>
     <br /><br /><br />
     <p>
-        I know this page is very interesting for you, especially for your special day but.<br />
-        You need to be patience until the time has come, right ?
+        Your birthday surprise is getting ready.<br />
+        Come back when the big day arrives!
     </p>`,
 };
 
 export const late = {
-  title: "See you next time...",
+  title: "Hope you had a wonderful birthday!",
   body: `<br />
-    <h1>The party was over</h1>
+    <h1>The celebration may be over...</h1>
     <br /><br /><br />
     <p>
-        Yes, my gift for you is kinda simple, cheap, and weird ? &#128534<br>
-        B-but. It's only for you. &#128150
+        But the birthday wishes are still here!<br />
+        Hope your day was full of joy and laughter. &#127881;
     </p>
 `,
 };

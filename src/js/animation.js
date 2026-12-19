@@ -26,7 +26,6 @@ const frames = document.querySelectorAll(".frame"),
 const light = document.querySelector(".switch-aud"),
   blast = document.querySelector(".blast-aud"),
   door = document.querySelector(".door-aud"),
-  haunt = document.querySelector(".haunt-aud"),
   music = document.querySelector(".hbd-aud");
 
 //  readMsg() displays the paras in each scene successively. It takes an array of the para elements as input.
@@ -63,7 +62,7 @@ const transition = (currentScene) => {
 */
 
 export const animate = function () {
-  CTAtext.innerHTML = "Click the Light Bulb.";
+  CTAtext.innerHTML = "Tap to turn on the party lights!";
 
   readMsg(blackText);
 
@@ -78,7 +77,7 @@ export const animate = function () {
 
       light.play();
       transition(darkroom);
-      CTAtext.innerHTML = "Click the Door";
+      CTAtext.innerHTML = "Follow the party lights!";
       setTimeout(function () {
         button.classList.add("door-out");
         button.classList.remove("switch");
@@ -94,8 +93,6 @@ export const animate = function () {
       door.play();
       transition(room);
       setTimeout(function () {
-        haunt.play();
-        haunt.loop = true;
         button.classList.add("door-in");
         button.classList.remove("door-out");
         room.style.display = "none";
@@ -109,7 +106,7 @@ export const animate = function () {
 
       door.play();
       transition(hallway);
-      CTAtext.innerHTML = "Click the Gift";
+      CTAtext.innerHTML = "Open your birthday surprise!";
       setTimeout(function () {
         button.classList.add("gift");
         button.classList.remove("door-in");
@@ -123,7 +120,6 @@ export const animate = function () {
               the message frame fades away and the card appears.
           */
 
-      haunt.pause();
       blast.play();
       giftroom.style.display = "none";
       transition(flash);

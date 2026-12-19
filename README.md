@@ -1,92 +1,42 @@
-# Happy Birthday Card
+# A Little World for You
 
-A Customizable Web-based birthday card to wish your friends and family in a unique way.
+A cinematic, interactive birthday story built with Next.js, React, Tailwind CSS, and Framer Motion. The journey begins in darkness with a clickable light bulb, then continues through a pink-lit doorway and gift before Jaggu's birthday wish, an August-to-December photo journey, and the final letter.
 
-Check out the Previews -
-
-- [Without Scroll Message](https://happy-birthday-card.vercel.app/)
-- [With Scroll Message](https://hbd-card.netlify.app/)
-
-If you liked it, please consider giving it star a 🤩⭐. You can also support me by sponsoring.
-
----
-
-## How to setup
-
-Here are the methods to set it up for yourself.
-
-### Remote Deployment
-
-- Vercel Deploy
-
-   [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FAnshumanMahato%2FHappy-Birthday-Card&env=NAME,PIC&envDescription=NAME%20-%3E%20Name%20of%20the%20Receiver%20%7C%20PIC%20-%3E%20web%20url%20of%20a%20picture%20of%20the%20receiver&envLink=https%3A%2F%2Fgithub.com%2FAnshumanMahato%2FHappy-Birthday-Card%2Fblob%2Fmain%2Fdocs%2Fvariables.md&project-name=happy-birthday-card&repo-name=happy-birthday-card&demo-title=Happy%20Birthday%20Card&demo-description=This%20is%20a%20web%20based%20interactive%20birthday%20card.&demo-url=https%3A%2F%2Fhappy-birthday-card.vercel.app%2F&demo-image=https%3A%2F%2Ftelegra.ph%2Ffile%2Fac886529ccc3843552f81.png)
-
-- Netlify Deploy
-
-   [![Deploy with NEtlify](https://www.netlify.com/img/deploy/button.svg)](https://app.netlify.com/start/deploy?repository=https://github.com/AnshumanMahato/Happy-Birthday-Card)
-
-Remote deployment will require you to specify some mandatory environmental variables,
-
-- NAME: Name of the receiver.
-- PIC: Url of the pic to be loaded in the card. If don't have the image hosted somewhere, you may publish a [telegra.ph article](https://telegra.ph) with your image and copy the image address from there.
-
-To know more about the environment variables, check [References](#references).
-
-### For Local Building
-
-1. Clone the repository
-
-```sh
-git clone https://github.com/AnshumanMahato/Happy-Birthday-Card
-
-```
-
-2. Install dependencies
+## Run locally
 
 ```sh
 npm install
-
+npm run dev
 ```
 
-3. Add a pic of the receiver, in the `./local` directory. Ensure that the image is of a 1:1 ratio or it might get cropped and squished.
+Open [http://localhost:3000](http://localhost:3000). Create a production build with `npm run build`, then serve it with `npm start`.
 
-4. Create a `.env` file in the root directory, and add the following lines.
+## Personalize the story
 
-```env
- NAME='Name of the Receiever'
- PIC='name-of-image.extension'
+Edit [`src/data/story.js`](./src/data/story.js) to change the recipient name, birthday age, photo order, little-things cards, or letter.
 
+### Photo story
+
+The special birthday portrait is `public/photos/mejaggu.JPG`. The other provided photos are arranged as a tilted, interactive scrapbook wall spanning **August to December**; individual pictures are not assigned or tagged to a month. Tap any photo to open a full-size viewer. To add or reorder photos, edit `storyPhotos`:
+
+```js
+export const storyPhotos = [
+ "/photos/WhatsApp Image 2026-12-19 at 3.18.02 PM (1).jpeg",
+ // ...
+ "/photos/your-new-photo.jpg",
+];
 ```
 
-5. Execute the following commands in order.
+Put new photos in `public/photos/` and add their paths to `storyPhotos`. Only supplied photos are used. The letter in `finalLetter` is your message, revealed paragraph by paragraph after opening the envelope.
 
-```sh
- npm run init-index-local
- npm run build:parcel
+### Birthday decorations
 
-```
+The birthday scene uses the cake and balloon illustrations from `src/resources/img/`, served from `public/decorations/` for Next.js.
 
-6. Upon Successful execution, your built files will be ready in the `./dist` directory. Serve this directory using `live-server` or similar tools to see your card.
+### Optional music
 
-For further customization, check out [here](./docs/customizations.md).
+Use **Add a song** in the experience to choose a local audio file. Music does not start until you press **Play song**.
 
----
+## Existing Parcel version
 
-## References
-
-- [Environment Variables](./docs/variables.md)
-- [Attributions](./docs/attributions.md)
-
----
-
-## Support
-
-If you have any queries or need some help in deployment, you may contact me here
-
-- [Telegram](https://t.me/AnshumanMahato)
-- [Email](mailto:rcoder.bytes@gmail.com)
-
-<div align="center">
-Made with 💖 by Anshuman Mahato
-</div>
-
+The older template and its builder are still in the repository. The default `dev`, `build`, and `start` commands run the new Next.js experience. The previous Parcel commands remain available as `legacy:watch` and `legacy:build`.

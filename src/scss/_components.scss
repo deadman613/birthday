@@ -198,7 +198,7 @@
 
   text-align: center;
 
-  color: #fff;
+  color: #78324f;
   display: none;
   font-size: 1.8rem;
 }
@@ -230,7 +230,17 @@
 }
 
 .darkroom {
-  background-color: #000;
+  background-color: #ffe4ef;
+  background-image:
+    url("../resources/img/balloon-left.png"),
+    url("../resources/img/balloon-right.png"),
+    radial-gradient(circle at 12% 18%, #fff8cc 0 0.5rem, transparent 0.6rem),
+    radial-gradient(circle at 82% 28%, #fff 0 0.45rem, transparent 0.55rem),
+    radial-gradient(circle at 24% 78%, #f5d6ff 0 0.55rem, transparent 0.65rem),
+    linear-gradient(135deg, #ffe4ef, #ffc9dc 52%, #fff0c9);
+  background-position: left 5% bottom, right 5% bottom, center, center, center, center;
+  background-repeat: no-repeat;
+  background-size: 18% auto, 18% auto, auto, auto, auto, cover;
 }
 
 .flash {
@@ -239,14 +249,14 @@
 
 .giftroom,
 .empty-room {
-  background-color: #141852;
+  background-color: #ffe4ef;
 }
 
 .hallway {
-  background-image: radial-gradient(transparent, #000),
-    url(../resources/img/Hallway.svg);
-  background-position: center;
-  background-repeat: no-repeat;
+  background-image:
+    radial-gradient(circle at 12% 18%, #fff8cc 0 0.5rem, transparent 0.6rem),
+    radial-gradient(circle at 82% 28%, #fff 0 0.45rem, transparent 0.55rem),
+    linear-gradient(135deg, #ffe4ef, #ffd1df 55%, #fff0c9);
   background-size: cover;
 
   overflow: hidden;
@@ -255,9 +265,12 @@
 .empty-room,
 .giftroom,
 .content {
-  background-image: radial-gradient(transparent, rgba(0, 0, 0, 0.65)),
-    url(../resources/img/bedroom.svg);
-  background-position: 70%;
+  background-image:
+    radial-gradient(circle at 12% 18%, #fff8cc 0 0.5rem, transparent 0.6rem),
+    radial-gradient(circle at 82% 28%, #fff 0 0.45rem, transparent 0.55rem),
+    radial-gradient(circle at 24% 78%, #f5d6ff 0 0.55rem, transparent 0.65rem),
+    linear-gradient(135deg, #fff1f6, #ffd8e7 52%, #fff0c9);
+  background-position: center;
   background-repeat: no-repeat;
   background-size: cover;
 }
