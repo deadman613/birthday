@@ -760,6 +760,43 @@ button:focus-visible {
   background: #f2e3e2;
 }
 
+.memory-tile--video .memory-tile__image {
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(ellipse at 50% 40%, rgba(255, 255, 255, 0.88), transparent 62%),
+    linear-gradient(145deg, #f3dfe2, #f8ebe7);
+}
+
+.memory-tile__video-prompt {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  color: var(--rose-deep);
+  font-family: var(--serif);
+  font-size: clamp(0.82rem, 1.4vw, 1.05rem);
+  text-align: center;
+}
+
+.memory-tile__play {
+  display: grid;
+  width: 3.2rem;
+  aspect-ratio: 1;
+  place-items: center;
+  padding-left: 0.15rem;
+  border: 1px solid rgba(165, 109, 118, 0.45);
+  border-radius: 50%;
+  background: rgba(255, 250, 248, 0.78);
+  box-shadow: 0 8px 20px rgba(125, 77, 88, 0.12);
+  color: var(--rose);
+  font-family: var(--sans);
+  font-size: 0.85rem;
+}
+
 .memory-tile--featured .memory-tile__image {
   aspect-ratio: 4 / 3;
 }
@@ -880,6 +917,14 @@ button:focus-visible {
 }
 
 .photo-viewer__photo {
+  object-fit: contain;
+}
+
+.photo-viewer__video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: #171116;
   object-fit: contain;
 }
 

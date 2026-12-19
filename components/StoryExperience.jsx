@@ -10,7 +10,13 @@ import {
   littleThings,
   recipientName,
   storyPhotos,
+  storyVideos,
 } from "../src/data/story";
+
+const storyMedia = [
+  ...storyPhotos.map((src) => ({ type: "photo", src })),
+  ...storyVideos.map((src) => ({ type: "video", src })),
+];
 
 const pageMotion = {
   initial: { opacity: 0, y: 18 },
@@ -95,7 +101,7 @@ export default function StoryExperience() {
   const [isLighting, setIsLighting] = useState(false);
   const [isDoorOpening, setIsDoorOpening] = useState(false);
   const [isGiftOpening, setIsGiftOpening] = useState(false);
-  const [activePhoto, setActivePhoto] = useState(null);
+  const [activeMedia, setActiveMedia] = useState(null);
   const [openMemory, setOpenMemory] = useState(null);
   const [letterOpen, setLetterOpen] = useState(false);
   const [musicUrl, setMusicUrl] = useState("");
@@ -106,7 +112,7 @@ export default function StoryExperience() {
   const audio = useRef(null);
   const photoViewerRef = useRef(null);
   const photoTriggerRef = useRef(null);
-  const photoViewerOpen = activePhoto !== null;
+  const photoViewerOpen = activeMedia !== null;
 
   useEffect(() => {
     return () => {
@@ -126,13 +132,13 @@ export default function StoryExperience() {
 
     const handleViewerKeys = (event) => {
       if (event.key === "Escape") {
-        setActivePhoto(null);
+        setActiveMedia(null);
       } else if (event.key === "ArrowLeft") {
         event.preventDefault();
-        setActivePhoto((index) => Math.max(0, index - 1));
+        setActiveMedia((index) => Math.max(0, index - 1));
       } else if (event.key === "ArrowRight") {
         event.preventDefault();
-        setActivePhoto((index) => Math.min(storyPhotos.length - 1, index + 1));
+        setActiveMedia((index) => Math.min(storyMedia.length - 1, index + 1));
       }
     };
 
@@ -419,16 +425,16 @@ export default function StoryExperience() {
                 <p>Every photo holds a feeling. Tap one to keep the moment close.</p>
               </header>
 
-              <div className="memory-wall" aria-label="Photo scrapbook">
-                {storyPhotos.map((memory, index) => (
+              <div className="memory-wall" aria-label="Memory scrapbook">
+                {storyMedia.map((memory, index) => (
                   <motion.button
-                    key={memory}
-                    className={`memory-tile memory-tile--tilt-${index % 4} ${index === 0 ? "memory-tile--featured" : ""}`}
+                    key={memory.src}
+                    className={`memory-tile memory-tile--tilt-${index % 4} ${index === 0 ? "memory-tile--featured" : ""} ${memory.type === "video" ? "memory-tile--video" : ""}`}
                     type="button"
-                    aria-label={`Open photo ${index + 1} of ${storyPhotos.length}`}
+                    aria-label={`${memory.type === "video" ? "Open video" : "Open photo"} ${index + 1} of ${storyMedia.length}`}
                     onClick={(event) => {
                       photoTriggerRef.current = event.currentTarget;
-                      setActivePhoto(index);
+                      setActiveMedia(index);
                     }}
                     initial={{ opacity: 0, y: 18 }}
                     animate={{ opacity: 1, y: 0 }}
@@ -437,17 +443,24 @@ export default function StoryExperience() {
                     whileTap={{ scale: 0.98 }}
                   >
                     <span className="memory-tile__image">
-                      <Image
-                        src={memory}
-                        alt=""
-                        fill
-                        sizes="(max-width: 600px) 46vw, (max-width: 900px) 30vw, 23vw"
-                        priority={index < 2}
-                        className="memory-tile__photo"
-                      />
+                      {memory.type === "photo" ? (
+                        <Image
+                          src={memory.src}
+                          alt=""
+                          fill
+                          sizes="(max-width: 600px) 46vw, (max-width: 900px) 30vw, 23vw"
+                          priority={index < 2}
+                          className="memory-tile__photo"
+                        />
+                      ) : (
+                        <span className="memory-tile__video-prompt" aria-hidden="true">
+                          <span className="memory-tile__play">▶</span>
+                          <span>Watch a little memory</span>
+                        </span>
+                      )}
                     </span>
                     <span className="memory-tile__caption">
-                      <span>A little moment</span>
+                      <span>{memory.type === "video" ? "A moving memory" : "A little moment"}</span>
                       <span>{String(index + 1).padStart(2, "0")}</span>
                     </span>
                     <span className="memory-tile__sparkle" aria-hidden="true">✦</span>
@@ -457,7 +470,7 @@ export default function StoryExperience() {
 
               <p className="memory-wall-note">
                 <span aria-hidden="true">♡</span>
-                {storyPhotos.length} little moments, one story
+                {storyMedia.length} little moments, one story
                 <span aria-hidden="true">♡</span>
               </p>
 
@@ -638,13 +651,13 @@ export default function StoryExperience() {
       </AnimatePresence>
 
       <AnimatePresence>
-        {activePhoto !== null && scene === "timeline" && (
+        {activeMedia !== null && scene === "timeline" && (
           <motion.div
             className="photo-viewer"
             role="dialog"
             aria-modal="true"
-            aria-label={`Photo ${activePhoto + 1} of ${storyPhotos.length}`}
-            onClick={() => setActivePhoto(null)}
+            aria-label={`${storyMedia[activeMedia].type === "video" ? "Video" : "Photo"} ${activeMedia + 1} of ${storyMedia.length}`}
+            onClick={() => setActiveMedia(null)}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -663,8 +676,8 @@ export default function StoryExperience() {
               <button
                 className="photo-viewer__close"
                 type="button"
-                onClick={() => setActivePhoto(null)}
-                aria-label="Close photo"
+                onClick={() => setActiveMedia(null)}
+                aria-label="Close memory"
               >
                 ×
               </button>
@@ -672,35 +685,48 @@ export default function StoryExperience() {
                 <button
                   className="photo-viewer__arrow photo-viewer__arrow--previous"
                   type="button"
-                  onClick={() => setActivePhoto((index) => Math.max(0, index - 1))}
-                  disabled={activePhoto === 0}
-                  aria-label="View previous photo"
+                  onClick={() => setActiveMedia((index) => Math.max(0, index - 1))}
+                  disabled={activeMedia === 0}
+                  aria-label="View previous memory"
                 >
                   ←
                 </button>
                 <div className="photo-viewer__frame">
-                  <Image
-                    src={storyPhotos[activePhoto]}
-                    alt={`Memory ${activePhoto + 1}`}
-                    fill
-                    sizes="(max-width: 720px) 88vw, 760px"
-                    className="photo-viewer__photo"
-                  />
+                  {storyMedia[activeMedia].type === "photo" ? (
+                    <Image
+                      src={storyMedia[activeMedia].src}
+                      alt={`Memory ${activeMedia + 1}`}
+                      fill
+                      sizes="(max-width: 720px) 88vw, 760px"
+                      className="photo-viewer__photo"
+                    />
+                  ) : (
+                    <video
+                      key={storyMedia[activeMedia].src}
+                      className="photo-viewer__video"
+                      controls
+                      playsInline
+                      preload="metadata"
+                    >
+                      <source src={storyMedia[activeMedia].src} type="video/mp4" />
+                      Your browser does not support this video.
+                    </video>
+                  )}
                 </div>
                 <button
                   className="photo-viewer__arrow photo-viewer__arrow--next"
                   type="button"
-                  onClick={() => setActivePhoto((index) => Math.min(storyPhotos.length - 1, index + 1))}
-                  disabled={activePhoto === storyPhotos.length - 1}
-                  aria-label="View next photo"
+                  onClick={() => setActiveMedia((index) => Math.min(storyMedia.length - 1, index + 1))}
+                  disabled={activeMedia === storyMedia.length - 1}
+                  aria-label="View next memory"
                 >
                   →
                 </button>
               </div>
               <div className="photo-viewer__caption">
-                <p>A moment to keep</p>
+                <p>{storyMedia[activeMedia].type === "video" ? "A moving memory" : "A moment to keep"}</p>
                 <span>
-                  {String(activePhoto + 1).padStart(2, "0")} / {String(storyPhotos.length).padStart(2, "0")}
+                  {String(activeMedia + 1).padStart(2, "0")} / {String(storyMedia.length).padStart(2, "0")}
                 </span>
               </div>
             </motion.div>

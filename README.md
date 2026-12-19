@@ -17,7 +17,7 @@ Edit [`src/data/story.js`](./src/data/story.js) to change the recipient name, bi
 
 ### Photo story
 
-The special birthday portrait is `public/photos/mejaggu.JPG`. The other provided photos are arranged as a tilted, interactive scrapbook wall spanning **August to December**; individual pictures are not assigned or tagged to a month. Tap any photo to open a full-size viewer. To add or reorder photos, edit `storyPhotos`:
+The special birthday portrait is `public/photos/mejaggu.JPG`. Provided photos and videos appear in a tilted, interactive scrapbook wall spanning **August to December**; individual pictures are not assigned or tagged to a month. Tap a photo to open it full-size or a video to open its player. Edit `storyPhotos` and `storyVideos` to add or reorder media:
 
 ```js
 export const storyPhotos = [
@@ -25,9 +25,13 @@ export const storyPhotos = [
  // ...
  "/photos/your-new-photo.jpg",
 ];
+
+export const storyVideos = [
+ "/photos/your-video.mp4",
+];
 ```
 
-Put new photos in `public/photos/` and add their paths to `storyPhotos`. Only supplied photos are used. The letter in `finalLetter` is your message, revealed paragraph by paragraph after opening the envelope.
+Put new photos and videos in `public/photos/` and add their paths to the matching list. Only supplied media is used. The letter in `finalLetter` is your message, revealed paragraph by paragraph after opening the envelope.
 
 ### Birthday decorations
 

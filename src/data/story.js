@@ -22,6 +22,11 @@ export const storyPhotos = [
   "/photos/WhatsApp Image 2026-12-19 at 3.22.57 PM (1).jpeg",
   "/photos/WhatsApp Image 2026-12-19 at 3.22.57 PM.jpeg",
   "/photos/WhatsApp Image 2026-12-19 at 3.22.58 PM.jpeg",
+  "/photos/WhatsApp Image 2026-12-19 at 5.31.59 PM.jpeg",
+];
+
+export const storyVideos = [
+  "/photos/WhatsApp Video 2026-12-19 at 3.22.56 PM.mp4",
 ];
 
 export const littleThings = [
