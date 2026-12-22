@@ -1,6 +1,6 @@
 # A Little World for You
 
-A cinematic, interactive birthday story built with Next.js, React, Tailwind CSS, and Framer Motion. The journey begins in darkness with a clickable light bulb, then continues through a pink-lit doorway and gift before Jaggu's birthday wish, an August-to-December photo journey, and the final letter.
+A cinematic, interactive birthday story built with Next.js, React, Tailwind CSS, and Framer Motion. The journey begins in darkness with a clickable light bulb, a birthday MP3, and a bright pink birthday wish, then continues through a pink-lit doorway and gift, a momo treat, an August-to-December photo journey, and the final letter.
 
 ## Run locally
 
@@ -39,7 +39,7 @@ The birthday scene uses the cake and balloon illustrations from `src/resources/i
 
 ### Optional music
 
-Use **Add a song** in the experience to choose a local audio file. Music does not start until you press **Play song**.
+The birthday wish and photo gallery play `public/song/birthday.mp3`. Opening the letter switches to `public/song/Finding Her(KoshalWorld.Com).mp3` and starts playback at 10 seconds. Use the story-song control to pause or resume either track. You can also use **Add a song** to choose a separate local audio file; it does not start until you press **Play song**.
 
 ## Existing Parcel version
 

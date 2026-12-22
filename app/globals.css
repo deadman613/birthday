@@ -94,6 +94,14 @@ button:focus-visible {
     linear-gradient(145deg, #fff5f5 0%, #f8e7eb 48%, #f4e3e1 100%);
 }
 
+.scene--reveal {
+  background:
+    radial-gradient(ellipse at 50% 18%, rgba(255, 255, 255, 0.88), transparent 43%),
+    linear-gradient(135deg, #fff0f4 0%, #ffb6c8 42%, #ff708b 72%, #ffd1da 100%);
+  background-size: 180% 180%;
+  animation: birthday-background 8s ease-in-out infinite alternate;
+}
+
 .scene--timeline {
   align-items: flex-start;
 }
@@ -393,6 +401,74 @@ button:focus-visible {
   line-height: 1.4;
 }
 
+.birthday-reveal {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-block: 1.5rem;
+  text-align: center;
+}
+
+.birthday-reveal .eyebrow {
+  color: #a90d37;
+}
+
+.birthday-reveal__cake {
+  margin: 0.2rem 0 0.6rem;
+  font-size: clamp(4.5rem, 12vw, 7rem);
+  filter: drop-shadow(0 10px 18px rgba(175, 16, 61, 0.2));
+  animation: birthday-bounce 2.6s ease-in-out infinite;
+}
+
+.birthday-reveal h1 {
+  margin: 0;
+  color: #c41142;
+  font-family: var(--sans);
+  font-size: clamp(2.8rem, 8vw, 6.2rem);
+  font-weight: 800;
+  letter-spacing: -0.055em;
+  line-height: 1.02;
+  text-shadow: 0 5px 0 rgba(255, 255, 255, 0.48), 0 16px 38px rgba(173, 14, 58, 0.16);
+}
+
+.birthday-reveal h1 span {
+  display: block;
+  margin-top: 0.25rem;
+  color: #8f0d36;
+  font-size: 1.13em;
+  letter-spacing: -0.04em;
+}
+
+.birthday-reveal__message {
+  max-width: 660px;
+  margin: 1.1rem 0 0;
+  color: #70263e;
+  font-family: var(--serif);
+  font-size: clamp(1.15rem, 2.5vw, 1.55rem);
+  line-height: 1.55;
+}
+
+.birthday-reveal__tune {
+  margin: 0.8rem 0 0;
+  color: #9c123a;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.birthday-reveal .primary-button {
+  margin-top: 1.2rem;
+  border-color: #b20e3e;
+  background: #d7194d;
+  color: #fff8fa;
+  box-shadow: 0 12px 30px rgba(155, 12, 49, 0.24);
+}
+
+.birthday-reveal .primary-button:hover {
+  background: #a90d37;
+}
+
 .door-screen,
 .gift-screen {
   display: flex;
@@ -432,6 +508,69 @@ button:focus-visible {
 
 .gift-screen {
   overflow: hidden;
+}
+
+.momos-screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.momos-screen h1 {
+  max-width: 720px;
+  margin: 0;
+  color: var(--rose-deep);
+  font-family: var(--serif);
+  font-size: clamp(2.6rem, 6vw, 4.6rem);
+  font-weight: 400;
+  letter-spacing: -0.035em;
+  line-height: 1.08;
+}
+
+.momo-plate {
+  display: flex;
+  width: clamp(11rem, 34vw, 15rem);
+  aspect-ratio: 1;
+  align-items: center;
+  justify-content: center;
+  gap: 0.1rem;
+  margin: 2rem 0;
+  border: 0.65rem solid rgba(184, 135, 120, 0.55);
+  border-radius: 50%;
+  background: radial-gradient(circle, #fffdfb 54%, #f6e5e2 55%, #fffaf8 78%);
+  box-shadow: 0 18px 38px rgba(125, 77, 88, 0.14);
+  font-size: clamp(2.5rem, 8vw, 4rem);
+}
+
+.momo-plate span:nth-child(2) {
+  transform: translateY(-1.2rem);
+}
+
+.momo-button-hint {
+  margin: 0;
+  color: var(--muted);
+  font-family: var(--serif);
+  font-size: 1.1rem;
+}
+
+.momo-button-stage {
+  position: relative;
+  width: min(100%, 34rem);
+  height: 6rem;
+}
+
+.momo-runaway-button {
+  position: absolute;
+  width: 9rem;
+  margin: -1.625rem 0 0 -4.5rem;
+}
+
+.momos-heart {
+  margin-top: 1.5rem;
+  color: var(--rose-gold);
+  font-size: 3rem;
+  animation: sparkle 1.5s ease-in-out infinite;
 }
 
 .gift-button {
@@ -1398,6 +1537,32 @@ button:focus-visible {
   70% { transform: scale(1); }
 }
 
+.birthday-confetti {
+  position: fixed;
+  z-index: 2;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.birthday-confetti__piece {
+  position: absolute;
+  top: -1rem;
+  width: 0.65rem;
+  height: 1rem;
+  box-shadow: 0 4px 12px rgba(173, 14, 58, 0.18);
+}
+
+@keyframes birthday-background {
+  from { background-position: 0% 50%; }
+  to { background-position: 100% 50%; }
+}
+
+@keyframes birthday-bounce {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50% { transform: translateY(-9px) rotate(2deg); }
+}
+
 @media (max-width: 760px) {
   .scene {
     padding: 5.5rem 1.15rem 2.5rem;
@@ -1461,6 +1626,13 @@ button:focus-visible {
 
   .little-card-title {
     font-size: 1.35rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scene--reveal,
+  .birthday-reveal__cake {
+    animation: none;
   }
 }
 

@@ -34,6 +34,23 @@ const hearts = [
   { left: "89%", delay: 5, duration: 17, size: 12 },
 ];
 
+const momoButtonPositions = [
+  { left: "50%", top: "50%" },
+  { left: "30%", top: "25%" },
+  { left: "70%", top: "75%" },
+  { left: "42%", top: "40%" },
+];
+
+const confettiPieces = [
+  { left: "7%", delay: 0, duration: 7, color: "#ff3b64" },
+  { left: "19%", delay: 2, duration: 8, color: "#ffc4d2" },
+  { left: "33%", delay: 1, duration: 7.5, color: "#ed174f" },
+  { left: "48%", delay: 3, duration: 8.5, color: "#fff1f4" },
+  { left: "62%", delay: 0.7, duration: 7, color: "#ff8aa5" },
+  { left: "76%", delay: 2.5, duration: 8, color: "#d41443" },
+  { left: "91%", delay: 1.5, duration: 7.5, color: "#ffd3dc" },
+];
+
 function FloatingHearts() {
   return (
     <div className="floating-hearts" aria-hidden="true">
@@ -53,6 +70,32 @@ function FloatingHearts() {
         >
           {index % 2 === 0 ? "♡" : "✦"}
         </motion.span>
+      ))}
+    </div>
+  );
+}
+
+function BirthdayConfetti() {
+  return (
+    <div className="birthday-confetti" aria-hidden="true">
+      {confettiPieces.map((piece, index) => (
+        <motion.span
+          key={piece.left}
+          className="birthday-confetti__piece"
+          style={{
+            left: piece.left,
+            backgroundColor: piece.color,
+            borderRadius: index % 2 === 0 ? "2px" : "50%",
+          }}
+          initial={{ y: "-10vh", opacity: 0, rotate: 0 }}
+          animate={{ y: "105vh", opacity: [0, 0.9, 0.75, 0], rotate: 360 }}
+          transition={{
+            duration: piece.duration,
+            delay: piece.delay,
+            repeat: Infinity,
+            ease: "linear",
+          }}
+        />
       ))}
     </div>
   );
@@ -101,15 +144,22 @@ export default function StoryExperience() {
   const [isLighting, setIsLighting] = useState(false);
   const [isDoorOpening, setIsDoorOpening] = useState(false);
   const [isGiftOpening, setIsGiftOpening] = useState(false);
+  const [momoButtonHop, setMomoButtonHop] = useState(0);
+  const [isMomoButtonHidden, setIsMomoButtonHidden] = useState(false);
   const [activeMedia, setActiveMedia] = useState(null);
   const [openMemory, setOpenMemory] = useState(null);
   const [letterOpen, setLetterOpen] = useState(false);
   const [musicUrl, setMusicUrl] = useState("");
   const [musicName, setMusicName] = useState("");
   const [musicPlaying, setMusicPlaying] = useState(false);
+  const [activeStorySong, setActiveStorySong] = useState("birthday");
+  const [birthdaySongPlaying, setBirthdaySongPlaying] = useState(false);
+  const [findingHerPlaying, setFindingHerPlaying] = useState(false);
   const [musicError, setMusicError] = useState("");
   const musicInput = useRef(null);
   const audio = useRef(null);
+  const birthdaySongAudio = useRef(null);
+  const findingHerAudio = useRef(null);
   const photoViewerRef = useRef(null);
   const photoTriggerRef = useRef(null);
   const photoViewerOpen = activeMedia !== null;
@@ -154,10 +204,39 @@ export default function StoryExperience() {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
+  const playStorySong = async (track, startAt = 0) => {
+    const nextAudio = track === "birthday" ? birthdaySongAudio.current : findingHerAudio.current;
+    if (!nextAudio) return;
+
+    const previousAudio = track === "birthday" ? findingHerAudio.current : birthdaySongAudio.current;
+    previousAudio?.pause();
+    setActiveStorySong(track);
+    setBirthdaySongPlaying(false);
+    setFindingHerPlaying(false);
+
+    try {
+      nextAudio.currentTime = startAt;
+      await nextAudio.play();
+      if (track === "birthday") {
+        setBirthdaySongPlaying(true);
+      } else {
+        setFindingHerPlaying(true);
+      }
+      setMusicError("");
+    } catch {
+      setMusicError(
+        track === "birthday"
+          ? "The birthday MP3 could not be played."
+          : "Finding Her could not be played.",
+      );
+    }
+  };
+
   const turnOnLights = () => {
     if (isLighting) return;
     setIsLighting(true);
     setIsLit(true);
+    void playStorySong("birthday");
     window.setTimeout(() => goTo("reveal"), 1150);
   };
 
@@ -170,8 +249,39 @@ export default function StoryExperience() {
   const openGift = () => {
     if (isGiftOpening) return;
     setIsGiftOpening(true);
-    window.setTimeout(() => goTo("birthday"), 850);
+    window.setTimeout(() => goTo("momos"), 850);
   };
+
+  const haveMomos = () => {
+    goTo("momos-reaction");
+  };
+
+  const dodgeMomoButton = () => {
+    if (momoButtonHop === momoButtonPositions.length - 1) {
+      haveMomos();
+      return;
+    }
+
+    setIsMomoButtonHidden(true);
+  };
+
+  const moveMomoButton = () => {
+    if (!isMomoButtonHidden) return;
+
+    setMomoButtonHop((hop) => hop + 1);
+    setIsMomoButtonHidden(false);
+  };
+
+  useEffect(() => {
+    if (scene !== "momos-reaction") return undefined;
+
+    const timeoutId = window.setTimeout(() => {
+      setScene("timeline");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }, 1800);
+
+    return () => window.clearTimeout(timeoutId);
+  }, [scene]);
 
   const handleMusicFile = (event) => {
     const file = event.target.files?.[0];
@@ -209,9 +319,62 @@ export default function StoryExperience() {
     }
   };
 
+  const toggleStorySong = async () => {
+    const isBirthdaySong = activeStorySong === "birthday";
+    const activeAudio = isBirthdaySong ? birthdaySongAudio.current : findingHerAudio.current;
+    const isPlaying = isBirthdaySong ? birthdaySongPlaying : findingHerPlaying;
+    if (!activeAudio) return;
+
+    if (isPlaying) {
+      activeAudio.pause();
+      return;
+    }
+
+    try {
+      await activeAudio.play();
+      if (isBirthdaySong) {
+        setBirthdaySongPlaying(true);
+      } else {
+        setFindingHerPlaying(true);
+      }
+      setMusicError("");
+    } catch {
+      setMusicError(
+        isBirthdaySong
+          ? "The birthday MP3 could not be played."
+          : "Finding Her could not be played.",
+      );
+    }
+  };
+
+  const toggleLetter = () => {
+    if (!letterOpen) {
+      void playStorySong("finding-her", 10);
+    }
+    setLetterOpen((open) => !open);
+  };
+
   return (
     <div className={`experience min-h-screen ${isLit ? "experience--lit" : "experience--dark"}`}>
+      <audio
+        ref={birthdaySongAudio}
+        className="visually-hidden"
+        src="/song/birthday.mp3"
+        loop
+        preload="auto"
+        onPlay={() => setBirthdaySongPlaying(true)}
+        onPause={() => setBirthdaySongPlaying(false)}
+      />
+      <audio
+        ref={findingHerAudio}
+        className="visually-hidden"
+        src="/song/Finding%20Her%28KoshalWorld.Com%29.mp3"
+        preload="metadata"
+        onPlay={() => setFindingHerPlaying(true)}
+        onPause={() => setFindingHerPlaying(false)}
+      />
       {isLit && <FloatingHearts />}
+      {scene === "reveal" && <BirthdayConfetti />}
 
       {isLit && (
         <div className="music-control">
@@ -230,6 +393,12 @@ export default function StoryExperience() {
             preload="none"
             onPause={() => setMusicPlaying(false)}
           />
+          <button className="music-button" type="button" onClick={toggleStorySong}>
+            <span aria-hidden="true">{(activeStorySong === "birthday" ? birthdaySongPlaying : findingHerPlaying) ? "Ⅱ" : "♫"}</span>
+            {(activeStorySong === "birthday" ? birthdaySongPlaying : findingHerPlaying)
+              ? `Pause ${activeStorySong === "birthday" ? "birthday song" : "Finding Her"}`
+              : `Play ${activeStorySong === "birthday" ? "birthday song" : "Finding Her"}`}
+          </button>
           <button className="music-button" type="button" onClick={toggleMusic}>
             <span aria-hidden="true">{musicPlaying ? "Ⅱ" : "♫"}</span>
             {musicUrl
@@ -280,14 +449,19 @@ export default function StoryExperience() {
           )}
 
           {scene === "reveal" && (
-            <section className="reveal-screen content-width">
-              <LilyBloom className="lily-ornament lily-ornament--reveal" />
-              <p className="eyebrow">A softer kind of magic</p>
-              <div className="reveal-mark" aria-hidden="true">✦</div>
+            <section className="reveal-screen birthday-reveal content-width">
+              <p className="eyebrow">A bright little wish, made just for you</p>
+              <div className="birthday-reveal__cake" aria-hidden="true">🎂</div>
               <h1>
-                Now that there&apos;s light...
-                <span>Let&apos;s make this moment a little more special.</span>
+                Happy {birthdayAge} Birthday,
+                <span>{recipientName}!</span>
               </h1>
+              <p className="birthday-reveal__message">
+                Wishing you a day full of smiles, sweetness, and all the happiness you deserve.
+              </p>
+              <p className="birthday-reveal__tune" aria-live="polite">
+                ♫ Your birthday song is playing ♫
+              </p>
               <button className="primary-button" type="button" onClick={() => goTo("door")}>
                 Let&apos;s Begin <span aria-hidden="true">♡</span>
               </button>
@@ -350,6 +524,46 @@ export default function StoryExperience() {
                 </span>
                 <span className="gift-hint">{isGiftOpening ? "A little magic..." : "Open your gift"}</span>
               </motion.button>
+            </section>
+          )}
+
+          {scene === "momos" && (
+            <section className="momos-screen content-width">
+              <p className="eyebrow">A little treat for you</p>
+              <h1>Your favorite momos are here!</h1>
+              <div className="momo-plate" role="img" aria-label="A plate of momos">
+                <span aria-hidden="true">🥟</span>
+                <span aria-hidden="true">🥟</span>
+                <span aria-hidden="true">🥟</span>
+              </div>
+              <p className="momo-button-hint">Catch it if you can!</p>
+              <div className="momo-button-stage">
+                <motion.button
+                  className="primary-button momo-runaway-button"
+                  type="button"
+                  onClick={dodgeMomoButton}
+                  onAnimationComplete={moveMomoButton}
+                  disabled={isMomoButtonHidden}
+                  style={momoButtonPositions[momoButtonHop]}
+                  animate={{
+                    opacity: isMomoButtonHidden ? 0 : 1,
+                    scale: isMomoButtonHidden ? 0.72 : 1,
+                    rotate: isMomoButtonHidden ? 8 : 0,
+                  }}
+                  transition={{ duration: 0.18, ease: "easeInOut" }}
+                  aria-label="Have it"
+                >
+                  Have it <span aria-hidden="true">♡</span>
+                </motion.button>
+              </div>
+            </section>
+          )}
+
+          {scene === "momos-reaction" && (
+            <section className="momos-screen content-width">
+              <p className="eyebrow">One small reminder</p>
+              <h1>Eat healthy, Motu!</h1>
+              <span className="momos-heart" aria-hidden="true">♡</span>
             </section>
           )}
 
@@ -560,7 +774,7 @@ export default function StoryExperience() {
                 <motion.button
                   className="envelope"
                   type="button"
-                  onClick={() => setLetterOpen((open) => !open)}
+                  onClick={toggleLetter}
                   aria-label={letterOpen ? "Close the letter" : "Open the letter"}
                   aria-expanded={letterOpen}
                   whileHover={{ y: -5 }}
